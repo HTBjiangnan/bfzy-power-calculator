@@ -370,14 +370,14 @@ function calc(){
   const c = D.chars[curName];
   const big = $('total');
   if(!c){ big.textContent='—'; big.classList.add('na'); return; }
-  const lv=+$('clv').value||1, st=+$('cstar').value||c.r||3;
+  const lv=+$('clv').value||1;
   const base=(c.l[lv]||c.l[1]).slice();
   const med=medalAdd();
   const addBase=[num('m_atk'),num('m_hp'),num('m_shd'),num('m_mg')];
   const addGal =[num('g_atk'),num('g_hp'),num('g_shd'),num('g_mg')];
 
   const ini = Math.min(6, c.r || 3);
-  st = Math.max(st, ini);   // 星级不可低于初始星
+  const st = Math.max(+$('cstar').value||c.r||3, ini);   // 星级不可低于初始星
   let total = 175 + (lv+base[1]+base[2])*3 + base[0]*5 + base[3]*10
             + talPotions()*100 + ini*30 + st*50;
   if(W4(addBase)) total += W4(addBase);
